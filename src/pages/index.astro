@@ -1,0 +1,10 @@
+---
+import Layout from '../components/Layout.astro';
+import Closing from '../components/Closing.astro';
+import FAQ from '../components/FAQ.astro';
+import Steps from '../components/Steps.astro';
+import {services,approach,contactTitle} from '../content.js';
+---
+<Layout title="Home"><section class="home-hero"><img src="/assets/home.webp" class="hero-image" fetchpriority="high" alt=""/><div class="hero-top"><div>{services.map(s=><a href={'/services/#'+s.id}>{s.name}</a>)}<a href="/contact/?type=trade">/ Trade enquiries</a></div><span>We’ll respond within 24 hours.</span></div><div class="home-main"><div><h1>What does your property need next?</h1><p>Whether you’re buying materials, planning construction work or managing a property, PrimeEdge helps you understand your options and what they mean for your budget.</p><div class="actions"><a class="btn" href="/contact/">{contactTitle}</a><a class="btn outline" href="/services/">Explore our services</a></div></div><aside><small>Clarity on costs</small><p>When material prices change, we explain the impact early so you can decide how to proceed.</p></aside></div></section>
+<section class="section wrap"><p class="eyebrow">What we do</p><h2 data-reveal>Materials, construction and property care</h2><div class="cards">{services.map((s,i)=><article data-reveal><img src={'/assets/service-'+(i+1)+'.webp'} alt="" loading="lazy"/><h3><a href={'/services/#'+s.id}>{s.name}</a></h3><p>{s.short}</p></article>)}</div><a class="textlink" href="/services/">Explore our services ↗</a></section>
+<section class="soft"><div class="section wrap split"><div><p class="eyebrow">Our approach</p><h2 data-reveal>Know where you stand before you commit</h2><img class="approach-img" src="/assets/approach.webp" alt="" loading="lazy"/></div><div class="rows">{approach.map(([t,b])=><article data-reveal><h3>{t}</h3><p>{b}</p></article>)}</div></div></section><Steps/><FAQ/><Closing/></Layout>

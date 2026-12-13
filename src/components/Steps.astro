@@ -1,0 +1,4 @@
+---
+import {steps} from '../content.js';
+---
+<section class="dark"><div class="section wrap"><p class="eyebrow">How it works</p><h2 data-reveal>From your first enquiry to a clear next step</h2>{Astro.url.pathname === "/" && <img src="/assets/process.webp" class="process-img" alt="" loading="lazy"/>}<ol class="steps">{steps.map(([title,body],i)=><li data-reveal><small>Step {i+1}</small><h3>{title}</h3><p>{body}</p></li>)}</ol></div></section>

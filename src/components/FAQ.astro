@@ -1,0 +1,4 @@
+---
+import {faqs} from '../content.js';
+---
+<section class="section wrap split"><div data-reveal><p class="eyebrow">Frequently asked questions</p><h2>Before you get in touch</h2></div><div class="faqs">{faqs.map(([q,a])=><details><summary>{q}<span aria-hidden="true"></span></summary><p>{a}</p></details>)}</div></section>

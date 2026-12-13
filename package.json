@@ -1,0 +1,7 @@
+{
+  "name": "primeedge",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "start": "node server.mjs" },
+  "dependencies": { "astro": "^5.16.0" }
+}

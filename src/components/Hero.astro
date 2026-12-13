@@ -1,0 +1,4 @@
+---
+const {label,title,description,image} = Astro.props;
+---
+<section class:list={['hero',{'hero-photo':image}]}>{image&&<img class="hero-image" src={image} alt="" fetchpriority="high"/>}<div class="hero-inner"><div><p class="eyebrow">{label}</p><h1>{title}</h1></div>{description&&<p class="intro">{description}</p>}</div></section>

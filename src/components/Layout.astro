@@ -1,0 +1,25 @@
+---
+import '../style.css';
+import Brand from './Brand.astro';
+import {navigation,services,brandLine,contactTitle} from '../content.js';
+const {title,description = brandLine} = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title} | PrimeEdge Construction</title><meta name="description" content={description}/><link rel="icon" href="/assets/primeedge.svg" type="image/svg+xml"/></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><Brand/><button id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation">{navigation.map(([label,href])=><a href={href} aria-current={href===path?'page':undefined}>{label}</a>)}</nav><a class="btn header-cta" href="/contact/">{contactTitle}</a></header>
+<main id="main"><slot/></main>
+<footer><div class="footgrid"><div><Brand/><p>{brandLine}</p></div><div><h2>Explore</h2>{navigation.slice(1).map(([label,href])=><a href={href}>{label}</a>)}</div><div><h2>Services</h2>{services.map(s=><a href={'/services/#'+s.id}>{s.name}</a>)}</div><div><h2>Get in touch</h2><a href="/contact/">{contactTitle} ↗</a><p>We’ll respond within 24 hours.</p></div></div><div class="copyright">© {new Date().getFullYear()} PrimeEdge. All rights reserved.</div></footer>
+<script>
+ const menu=document.querySelector<HTMLButtonElement>('#menu')!;
+ const nav=document.querySelector<HTMLElement>('#navigation')!;
+ const narrow=matchMedia('(max-width: 1080px)');
+ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+ function sync(){menu.hidden=!narrow.matches;nav.classList.toggle('collapsible',narrow.matches);closeMenu()}
+ sync();narrow.addEventListener('change',sync);
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('arrived');observer.unobserve(entry.target)}}},{threshold:0.05});
+ document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));}
+</script></body></html>

@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import FAQ from '../components/FAQ.astro';
+import {services,contactTitle} from '../content.js';
+---
+<Layout title="Contact"><Hero label="Let’s get started" title={contactTitle} description="What are you planning, and where? Send us a few details and the PrimeEdge team will respond within 24 hours." image="/assets/contact.webp"/><section class="section wrap split"><div data-reveal><p class="eyebrow">Project request</p><h2>Share a few details about your project.</h2></div><form id="enquiry" method="post" action="/api/enquiry"><label>Your name<input name="name" autocomplete="name" required maxlength="120"/></label><label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"/></label><label>Phone number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"/></label><label>Project town or city and country<input name="location" required maxlength="180"/></label><label class="wide">Enquiry type<select name="type" required><option value="">Select an enquiry type</option>{services.map(s=><option value={s.id}>{s.name}</option>)}<option value="other">Something else</option></select></label><label class="wide">What do you need help with?<span>Include any quantities, timing or property details you already know.</span><textarea rows="5" name="message" required maxlength="5000"></textarea></label><button class="btn" type="submit">Send enquiry</button><p role="status" class="wide status" aria-live="polite"></p></form></section><FAQ/></Layout>
+<script>
+ const form=document.querySelector<HTMLFormElement>('#enquiry')!;
+ const selector=form.elements.namedItem('type') as HTMLSelectElement;
+ const type=new URLSearchParams(location.search).get('type');
+ if(type) selector.value=type==='trade'?'other':type;
+ form.addEventListener('submit',async e=>{
+ e.preventDefault();const button=form.querySelector('button')!;if(button.disabled)return;
+ const status=form.querySelector('[role=status]')!;button.disabled=true;status.textContent='Sending enquiry…';
+ try{const result=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(new FormData(form) as any)});if(!result.ok)throw Error();form.reset();status.textContent='Thank you for telling us about your project. We’ve received your enquiry and will respond within 24 hours.'}
+ catch{status.textContent='Your enquiry didn’t go through. Please try sending it again.'}finally{button.disabled=false}
+ });
+</script>
